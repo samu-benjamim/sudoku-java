@@ -22,10 +22,10 @@ public class SetOfNine {
     }
 
     public boolean isValid() {
-        Set<Integer> seen = new HashSet<>();
+        Set<Integer> seen = new HashSet<>(); // cria um set para adicionar números
         for (UniqueField field : fields) {
             if (!field.isEpty()) {
-                if (!seen.add(field.getNumber())) {
+                if (!seen.add(field.getNumber())) {// caso o número não possa ser adicionado num set ele gera um false
                     return false;
                 }
             }
@@ -33,7 +33,7 @@ public class SetOfNine {
         return true;
     }
 
-    public boolean isComplete() {
-        return fields.stream().noneMatch(UniqueField::isEpty);
+    public boolean isComplete() { //verifica se nenhum campo pe null
+        return fields.stream().noneMatch(f -> f.isEpty());
     }
 }

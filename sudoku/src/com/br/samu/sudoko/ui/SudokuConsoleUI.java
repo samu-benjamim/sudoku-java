@@ -36,10 +36,12 @@ public class SudokuConsoleUI {
             }
         }
 
-        printBoard();
-        System.out.println("🎉 Parabéns! Sudoku resolvido.");
+        if (game.getState() == GameState.COMPLETED) {
+            printBoard();
+            System.out.println("🎉 Parabéns! Sudoku resolvido.");
+            return;
+        }
     }
-
 
     private void printMenu() {
         System.out.println();
@@ -62,10 +64,14 @@ public class SudokuConsoleUI {
 
         Move move = new Move(row, col, value);
         game.applyMove(move);
-
         if (game.getState() == GameState.INVALID) {
             System.out.println("❌ Jogada errada!");
+            Move moverev = new Move(row, col, null);
+            game.applyMove(moverev);
+            game.setState(GameState.IN_PROGRESS);
         }
+
+
     }
 
     private void handleClear() {

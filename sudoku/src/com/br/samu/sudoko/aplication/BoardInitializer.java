@@ -9,8 +9,8 @@ public class BoardInitializer {
     public static Board createInitialBoard() {
         UniqueField[][] fields = new UniqueField[9][9];
 
-        fields[0][0] = new UniqueField(3, true);
-        fields[0][1] = new UniqueField(5, true);
+        fields[0][0] = new UniqueField(5, true);
+        fields[0][1] = new UniqueField(3, true);
         fields[0][2] = new UniqueField(null, false);
         fields[0][3] = new UniqueField(null, false);
         fields[0][4] = new UniqueField(7, true);
