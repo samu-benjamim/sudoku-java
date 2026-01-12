@@ -40,9 +40,7 @@ public class SudokuConsoleUI {
         System.out.println("🎉 Parabéns! Sudoku resolvido.");
     }
 
-    // ======================
-    // MENU
-    // ======================
+
     private void printMenu() {
         System.out.println();
         System.out.println("1 - Inserir número");
@@ -51,9 +49,7 @@ public class SudokuConsoleUI {
         System.out.print("Escolha uma opção: ");
     }
 
-    // ======================
-    // JOGADA
-    // ======================
+
     private void handleMove() {
         System.out.print("Linha (1-9): ");
         int row = scanner.nextInt() - 1;
@@ -68,7 +64,7 @@ public class SudokuConsoleUI {
         game.applyMove(move);
 
         if (game.getState() == GameState.INVALID) {
-            System.out.println("❌ Jogada inválida!");
+            System.out.println("❌ Jogada errada!");
         }
     }
 
@@ -83,9 +79,7 @@ public class SudokuConsoleUI {
         game.applyMove(move);
     }
 
-    // ======================
-    // TABULEIRO
-    // ======================
+
     private void printBoard() {
         Board board = game.getBoard();
 
@@ -118,9 +112,6 @@ public class SudokuConsoleUI {
         System.out.println("  +-------+-------+-------+");
     }
 
-    // ======================
-    // MAIN
-    // ======================
     public static void main(String[] args) {
         Board board = BoardInitializer.createInitialBoard();
         Game game = new Game(board);
