@@ -1,53 +1,86 @@
-package com.br.samu.sudoko.service;
+package com.br.samu.sudoko.domain;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+public class Game {
 
+    private final Board board;
+    private GameState state;
 
-public class SetOfNine {
-
-    private List<UniqueField> conjunto;
-
-    public SetOfNine() {
-        this.conjunto = new ArrayList<>();
+    public Game(Board board) {
+        this.board = board;
+        this.state = GameState.IN_PROGRESS;
     }
 
-    public SetOfNine(ArrayList<UniqueField> conjunto) {
-        if (conjunto != null) {
-            this.conjunto = new ArrayList<>(conjunto);
-        } else {
-            this.conjunto = new ArrayList<>();
+    public ValidationResult applyMove(Move move) {
+        UniqueField field = board.getFields(move.getRow(), move.getColumn());
+
+        try {
+            if (move.getValue() == null) {
+                field.clear();
+            } else {
+                field.setNumber(move.getValue());
+            }
+        } catch (IllegalStateException e) {
+            return ValidationResult.error(e.getMessage());
         }
+
+        if (!board.isValid()) {
+            state = GameState.INVALID;
+            return ValidationResult.error("Jogada inválida");
+        }
+
+        if (board.isComplete()) {
+            state = GameState.COMPLETED;
+        }
+
+        state = GameState.IN_PROGRESS;
+        return ValidationResult.ok();
     }
 
-    public ArrayList<UniqueField> getConjunto() {
-        return new ArrayList<>(conjunto);
+    public GameState getState() {
+        return state;
     }
 
-    public void setConjunto(ArrayList<UniqueField> conjunto) {
-        this.conjunto = conjunto;
+    public Board getBoard() {
+        return board;
     }
+}
 
-    @Override
-    public String toString() {
-        return conjunto.toString();
-    }
 
-    @Override
-    public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        SetOfNine setOfNine = (SetOfNine) o;
-        return Objects.equals(conjunto, setOfNine.conjunto);
-    }
 
-    @Override
-    public int hashCode() {
-        return Objects.hashCode(conjunto);
-    }
 
-//    public static void addGameTest() {
+
+
+//
+//
+//public class Game extends SetOfNine {
+//
+//    List<SetOfNine> Game;
+//
+//    public Game(SetOfNine... lines) {
+//        super();
+//        this.Game.addAll(List.of(lines));
+//    }
+//
+//
+//    public List<SetOfNine> getGame() {
+//        return Game;
+//    }
+//
+//    public void setGame(List<SetOfNine> game) {
+//        Game = game;
+//    }
+//
+//
+//    public static void main(String[] args) {
+//                var gam = addGameTest();
+//            try {
+//                System.out.println("o jogo é real");
+//            }finally {
+//                System.out.println("OK");
+//            }
+//    }
+//
+//    public static Game addGameTest() {
 //
 //        SetOfNine lineOne = SetOfNine.of(
 //                new UniqueField(3, true),
@@ -173,22 +206,12 @@ public class SetOfNine {
 //        System.out.println(lineEight.toString());
 //        System.out.println("--------------------------------------------");
 //        System.out.println(lineNine.toString());
+//        Game newGame = new Game(lineOne, lineTwo, lineThree, lineFour, lineFive, lineSix, lineSeven, lineEight, lineNine);
+//        return newGame;
 //    }
-
-    public static SetOfNine of(UniqueField... fields) {
-        SetOfNine s = new SetOfNine();
-        if (fields != null && fields.length > 0) {
-            s.conjunto.addAll(Arrays.asList(fields));
-        }
-        return s;
-    }
-
-//    public static void main(String[] args) {
-//        try {
-//            addGameTest();
-//        } catch (RuntimeException text) {
-//            System.out.println("O conjunto é null");
-//        }
-//    }
-
-}
+//
+//
+////    public static void setGuessNumber(Integer line, Integer column, Integer number) {
+////        var field =
+////    }
+//}
